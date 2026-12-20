@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>USGS Geospatial ETL Pipeline &amp; Live Dashboard</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header class="reactive">
+    <div class="brand">
+      <svg viewBox="0 0 40 32" aria-hidden="true"><path d="M1 16h8l4-9 5 22L23 2l5 20 3-6h8"/></svg>
+      <div><h1>USGS Geospatial ETL Pipeline</h1>Automated Seismic Data Monitor</div>
+    </div>
+    <nav>
+      <a href="#map" id="overview">Map</a>
+      <button id="health" aria-haspopup="dialog">Pipeline Status</button>
+      <a download href="data/latest_events.geojson"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16"/></svg>Download GeoJSON</a>
+    </nav>
+  </header>
+  <aside class="reactive" aria-label="Earthquakes">
+    <section>
+      <div class="summary"><h2 aria-live="polite">Showing <span id="count">—</span> earthquakes</h2><small>Past 7 days</small></div>
+      <div class="toolbar">
+        <label>Filter
+          <select id="filter">
+            <option value="all">All US/Global</option>
+            <option value="focus">Colorado &amp; Missouri Focus</option>
+            <option value="large">Magnitude 2.5+</option>
+          </select>
+        </label>
+        <label>Sort
+          <select id="sort">
+            <option value="new">Newest</option>
+            <option value="mag">Largest Magnitude</option>
+            <option value="depth">Shallowest Depth</option>
+          </select>
+        </label>
+      </div>
+      <div id="notice" role="status">Loading events…</div>
+    </section>
+    <div id="events" aria-label="Event list"></div>
+  </aside>
+  <main id="map" aria-label="Interactive earthquake map"></main>
+  <dialog aria-labelledby="panel-title" id="panel">
+    <form method="dialog"><h2 id="panel-title">Pipeline Health</h2><button aria-label="Close">×</button></form>
+    <dl>
+      <dt>Snapshot</dt><dd id="status">Loading</dd>
+      <dt>Last run (UTC)</dt><dd id="time">—</dd>
+      <dt>Stored in SQLite</dt><dd id="total">—</dd>
+      <dt>Valid last run</dt><dd id="valid">—</dd>
+      <dt>Focus region</dt><dd id="focus">—</dd>
+      <dt>SHA-256</dt><dd><code id="hash">—</code></dd>
+    </dl>
+  </dialog>
+</body>
+</html>

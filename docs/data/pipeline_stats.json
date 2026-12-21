@@ -1,7 +1,7 @@
 {
-  "last_run": "2026-12-21T14:06:43+00:00",
-  "total_records": 2303,
-  "records_valid": 1794,
+  "last_run": "2026-12-21T23:59:47+00:00",
+  "total_records": 2533,
+  "records_valid": 1880,
   "focus_region_count": 6,
-  "sha256_checksum": "40262c9e38f0d1378245b520605582c647b00bc2bec686e5d7c7bd7e49ac8287"
+  "sha256_checksum": "3babcc9f804308491e5c0029215266c7df34a47b2d3128e34f0c0bd55fd8756b"
 }
